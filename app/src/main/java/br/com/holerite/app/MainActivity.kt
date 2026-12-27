@@ -67,7 +67,7 @@ class MainActivity : Activity() {
     private fun field(root:LinearLayout,label:String,value:String,numeric:Boolean=true) {
         val box=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL; setPadding(0,3,0,7) }
         box.addView(TextView(this).apply { text=label; textSize=13f; setTextColor(Color.DKGRAY) })
-        val edit=EditText(this).apply { setText(value); textSize=16f; singleLine=true; inputType=if(numeric) InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL or InputType.TYPE_NUMBER_FLAG_SIGNED else InputType.TYPE_CLASS_TEXT; setPadding(12,8,12,8); setBackgroundColor(Color.WHITE) }
+        val edit=EditText(this).apply { setText(value); textSize=16f; setSingleLine(true); inputType=if(numeric) InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL or InputType.TYPE_NUMBER_FLAG_SIGNED else InputType.TYPE_CLASS_TEXT; setPadding(12,8,12,8); setBackgroundColor(Color.WHITE) }
         box.addView(edit,match()); root.addView(box,match()); fields[label]=edit
     }
     private fun raw(label:String)=fields[label]?.text?.toString()?.trim().orEmpty()
@@ -95,7 +95,7 @@ class MainActivity : Activity() {
             "Observação: INSS, IRRF, DSR e bases são editáveis e precisam ser conferidos com a tabela vigente e as regras da empresa/convenção."
     }
     private fun saveSnapshot() {
-        val item=raw("Mês / ano")+": "+result.text.substringAfter("SALÁRIO LÍQUIDO ESTIMADO: ").substringBefore("\n")
+        val item=raw("Mês / ano")+": "+result.text.toString().substringAfter("SALÁRIO LÍQUIDO ESTIMADO: ").substringBefore("\n")
         val old=prefs.getString("history","").orEmpty()
         val updated=(item+if(old.isBlank()||old=="Nenhum cálculo salvo ainda.") "" else "\n"+old).lines().take(24).joinToString("\n")
         prefs.edit().putString("history",updated).apply(); history.text=updated
